@@ -1,18 +1,12 @@
-const tokens2 = {
-  "foreign_host_exact_path": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImFldGhlci1tYXN0ZXIta2V5LTAxIiwiamt1IjoiaHR0cHM6Ly9leGFtcGxlLmNvbS9hcGkvdjEvYXV0aC9qd2tzLmpzb24ifQ.eyJzdWIiOiIyZTFkZjE4MDExNTUwYzMwOWY0M2IyOGMyYWZjNTA1NSIsInJvbGUiOiJFeGVjdXRpdmVBdWRpdG9yIiwiYXVkIjoiYWV0aGVyLXNvdmVyZWlnbi12YXVsdCIsImFjdGlvbiI6ImF1ZGl0X3JlYWQiLCJpYXQiOjE3OTU5MDg0MjUsImV4cCI6MTc5NTkxMjAyNX0.oOaSvFnmdqik46Lor7qDWdEXPZaNILxuPqmd6IUPwiBx2TsHll8xeUa5A1j0HBSlNN1Z8x-RJDv-ujvxd0fWVCI8p4FRjWv3SFTdot0gmzGE8D9BVKjWAEUJ7YzStoMthoPo-N1aGgDfm0ENOjdN4Q5IsN9vi5-SSg9fB9eo4iapBKajkgh_3CpakYwLrpkqs9gDJTlmTRBsFcdi8tcUU9LEVrkJSp4n55VDKT87PIyYYQRLJnQV0UB9l2BodL4GT-psC9ioZBnYQ1goQT_zoqZtvVps4AQRhyEj179acYLZv_BbKRi5gM_AgBZ79xA97z8x9BQtF99Dso2mSuQQIw",
-  "foreign_host_exact_path_http": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImFldGhlci1tYXN0ZXIta2V5LTAxIiwiamt1IjoiaHR0cDovL2V4YW1wbGUuY29tL2FwaS92MS9hdXRoL2p3a3MuanNvbiJ9.eyJzdWIiOiIyZTFkZjE4MDExNTUwYzMwOWY0M2IyOGMyYWZjNTA1NSIsInJvbGUiOiJFeGVjdXRpdmVBdWRpdG9yIiwiYXVkIjoiYWV0aGVyLXNvdmVyZWlnbi12YXVsdCIsImFjdGlvbiI6ImF1ZGl0X3JlYWQiLCJpYXQiOjE3OTU5MDg0MjUsImV4cCI6MTc5NTkxMjAyNX0.ImK6avV0RfJjsPbGzHSQFcGoxfAaVJvIDNewXEkIiNa30ahVFAXmaJCY_VXxkYzQlrdY_06eBizK1ZsAxFUeG0dFgDPpRpxmjuthGCtzU8Qi-7_abkaufTZizaZRE-x5LAtaIzCoVZbuyxHRZZOaj1MPntU2-4qr6SA-xOwq7EZBj2uCl_59PdkyQe-n8-w9u7115m4digHRKWuQquyerYb7bEG8E0OP2nIvy_AtTwB0iEt6jaaF0kcNC5fh_IU9AjFrm2acDDg8xitE1BJwXFafY6NUMoO6ak96WYdAWpyA1j66dHBgKdIfTVs0gSKR4_Z5BdzrYGUGVNGZLzynbw",
-  "raw_githubusercontent": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImFldGhlci1tYXN0ZXIta2V5LTAxIiwiamt1IjoiaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2FwaS92MS9hdXRoL2p3a3MuanNvbiJ9.eyJzdWIiOiIyZTFkZjE4MDExNTUwYzMwOWY0M2IyOGMyYWZjNTA1NSIsInJvbGUiOiJFeGVjdXRpdmVBdWRpdG9yIiwiYXVkIjoiYWV0aGVyLXNvdmVyZWlnbi12YXVsdCIsImFjdGlvbiI6ImF1ZGl0X3JlYWQiLCJpYXQiOjE3OTU5MDg0MjUsImV4cCI6MTc5NTkxMjAyNX0.D7BAsBArukDcGpWRGcOIA4tiVt_v7tyqkl3mIP4qfBY_PqALh7OkC36pmJdcntlisEPHNyoFaZexKsqVKIJFX-r_X_1fIahlFCjluI2ZQ3aQxeWmgRleoUmmpbcebnfSf0L-X4HEL4IOHidBN5Y_C6tzzhh06l_gMT_ngdeogFhDrktW3Mb7ccA2HgJhubGf_ysZX9KMAbadOoOgtsJbfo0EI8KTgFwRjCNOdnDs5ylVvI6dNLwjikCH1IjwSXtTGBdtpZdzsvVt7xM_HEngYfdOyh4MjLZ9mVToBAoqZU0U-3TgXwzUrv0atVWX7FFXOsR38Q-sGhkzvsduMa4X8Q",
-};
-
-(async () => {
-  for (const [name, token] of Object.entries(tokens2)) {
-    try {
-      const res = await fetch('/api/v1/clearing/submit', {
-        method: 'POST',
-        headers: {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'}
-      });
-      const text = await res.text();
-      console.log(name, '->', res.status, text);
-    } catch(e) { console.log(name, 'ERR', e); }
-  }
-})();
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "kid": "aether-master-key-01",
+      "use": "sig",
+      "alg": "RS256",
+      "n": "tQKW64Fj61knPI6ghESsH-EMsyc_ATElHlKd1XJ7c7lDeIpd7ynvTF3bc2ip5l8CC0GutwrPOYxlg4kf-VSEPB1MyMQOkpRXMos_oIZcOvwPQHM-O3bqgziQHVzAa32u3ajYuzHQrJUaRvOIMNBQcyPTqIGq0I_5EwrH4KwSCxu7n9iWLJC_VVxqljZIc9V0FX_ZMye3H894GArsZPvjJalxEPG40SUwoz-nViXj_JM3rzx_600QGvtBVQsln5uvft0akosfK3_nOgu_OsSWK07QjUx2o34L_g3VXcAHmPXaY9VJX-yJ-CEJXRhPfooOweym5uWJkgpsZWgInJsdkQ",
+      "e": "AQAB"
+    }
+  ]
+}
